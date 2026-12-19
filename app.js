@@ -4,7 +4,7 @@ const products = [
     name: 'Lune Ribbed Knit Romper',
     category: 'newborn',
     ageLabel: 'Newborn · 0–3M',
-    price: 42,
+    price: 1299,
     tag: 'Bestseller',
     image: 'https://images.unsplash.com/photo-1522771930-78848d9293e8?auto=format&fit=crop&w=700&q=80'
   },
@@ -13,7 +13,7 @@ const products = [
     name: 'Caramel Waffle Co-ord Set',
     category: '0-2y',
     ageLabel: '0–2 Years',
-    price: 48,
+    price: 1499,
     tag: 'New',
     image: 'https://images.unsplash.com/photo-1519689680058-324335c77eba?auto=format&fit=crop&w=700&q=80'
   },
@@ -22,7 +22,7 @@ const products = [
     name: 'Oatmeal Linen Smock Dress',
     category: '2-5y',
     ageLabel: '2–5 Years',
-    price: 54,
+    price: 1699,
     tag: 'Limited',
     image: 'https://images.unsplash.com/photo-1503919545889-aef636e10ad4?auto=format&fit=crop&w=700&q=80'
   },
@@ -31,7 +31,7 @@ const products = [
     name: 'Cloud Soft Knit Booties',
     category: 'accessories',
     ageLabel: '0–18 Months',
-    price: 26,
+    price: 799,
     tag: 'Organic',
     image: 'https://images.unsplash.com/photo-1544126592-807ade215a0b?auto=format&fit=crop&w=700&q=80'
   },
@@ -40,7 +40,7 @@ const products = [
     name: 'Espresso Pointelle Cardigan',
     category: '0-2y',
     ageLabel: '0–2 Years',
-    price: 46,
+    price: 1399,
     tag: '',
     image: 'https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?auto=format&fit=crop&w=700&q=80'
   },
@@ -49,7 +49,7 @@ const products = [
     name: 'Heirloom Muslin Swaddle',
     category: 'newborn',
     ageLabel: 'Newborn',
-    price: 34,
+    price: 999,
     tag: 'Giftable',
     image: 'https://images.unsplash.com/photo-1555252333-9f8e92e65df9?auto=format&fit=crop&w=700&q=80'
   },
@@ -58,7 +58,7 @@ const products = [
     name: 'Suede Pre-Walker Mary Janes',
     category: 'accessories',
     ageLabel: '6–24 Months',
-    price: 38,
+    price: 1199,
     tag: 'Bestseller',
     image: 'https://images.unsplash.com/photo-1514989940723-e8e51635b782?auto=format&fit=crop&w=700&q=80'
   },
@@ -67,7 +67,7 @@ const products = [
     name: 'Warm Sand Overall Set',
     category: '2-5y',
     ageLabel: '2–5 Years',
-    price: 56,
+    price: 1799,
     tag: 'New',
     image: 'https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?auto=format&fit=crop&w=700&q=80'
   }
@@ -75,7 +75,10 @@ const products = [
 
 let activeFilter = 'all';
 let searchQuery = '';
+let showAll = false;
 let cart = [];
+
+const formatPrice = (amount) => `Rs. ${amount.toLocaleString('en-IN')}`;
 
 const productGrid = document.getElementById('productGrid');
 const filterPills = document.getElementById('filterPills');
@@ -102,7 +105,15 @@ function renderProducts() {
     return;
   }
 
-  productGrid.innerHTML = filtered
+  const catalogActions = document.getElementById('catalogActions');
+  const shouldLimit = !showAll && activeFilter === 'all' && searchQuery.trim() === '';
+  const visibleProducts = shouldLimit ? filtered.slice(0, 6) : filtered;
+
+  if (catalogActions) {
+    catalogActions.style.display = shouldLimit && filtered.length > 6 ? 'block' : 'none';
+  }
+
+  productGrid.innerHTML = visibleProducts
     .map(
       (p) => `
       <article class="product-card">
@@ -114,7 +125,7 @@ function renderProducts() {
           <h3 class="product-title">${p.name}</h3>
           <p class="product-meta">${p.ageLabel}</p>
           <div class="product-footer">
-            <span class="product-price">$${p.price.toFixed(2)}</span>
+            <span class="product-price">${formatPrice(p.price)}</span>
             <button class="add-btn" onclick="addToCart(${p.id})">Add to Bag</button>
           </div>
         </div>
@@ -180,7 +191,7 @@ function updateCartUI() {
   const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
 
   cartCountEl.textContent = totalCount;
-  cartSubtotalEl.textContent = `$${subtotal.toFixed(2)}`;
+  cartSubtotalEl.textContent = formatPrice(subtotal);
 
   if (cart.length === 0) {
     cartItemsEl.innerHTML = '<p class="cart-empty">Your bag is currently empty.</p>';
@@ -194,7 +205,7 @@ function updateCartUI() {
         <img src="${item.image}" alt="${item.name}" />
         <div class="cart-item-info">
           <h4>${item.name}</h4>
-          <p class="cart-item-meta">${item.ageLabel} · $${item.price.toFixed(2)}</p>
+          <p class="cart-item-meta">${item.ageLabel} · ${formatPrice(item.price)}</p>
           <div class="cart-item-controls">
             <div class="qty-box">
               <button onclick="updateQty(${item.id}, -1)" aria-label="Decrease quantity">-</button>
@@ -276,6 +287,15 @@ function showToast(message) {
   toastEl.classList.add('show');
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2600);
+}
+
+// Shop All button
+const shopAllBtn = document.getElementById('shopAllBtn');
+if (shopAllBtn) {
+  shopAllBtn.addEventListener('click', () => {
+    showAll = true;
+    renderProducts();
+  });
 }
 
 // Init
