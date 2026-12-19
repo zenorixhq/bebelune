@@ -71,12 +71,43 @@ button {
 
 /* Header */
 .site-header {
-  position: sticky;
+  position: fixed;
   top: 0;
+  left: 0;
+  right: 0;
   z-index: 50;
-  background: rgba(250, 243, 230, 0.92);
+  background: transparent;
+  border-bottom: 1px solid transparent;
+  color: var(--bg-cream);
+  transition: background 0.35s ease, border-color 0.35s ease, color 0.35s ease, backdrop-filter 0.35s ease;
+}
+
+.site-header.scrolled {
+  background: rgba(250, 243, 230, 0.95);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border);
+  color: var(--espresso);
+}
+
+.site-header .brand-wordmark,
+.site-header .main-nav a,
+.site-header .icon-btn,
+.site-header .cart-btn {
+  color: inherit;
+}
+
+.site-header .mobile-menu-btn span {
+  background: currentColor;
+}
+
+.site-header:not(.scrolled) .cart-count {
+  background: var(--bg-cream);
+  color: var(--espresso);
+}
+
+.site-header:not(.scrolled) .icon-btn:hover,
+.site-header:not(.scrolled) .cart-btn:hover {
+  background: rgba(250, 243, 230, 0.16);
 }
 
 .header-inner {
@@ -302,24 +333,73 @@ h2 {
   font-size: clamp(2rem, 3.2vw, 2.75rem);
 }
 
-/* Full-Bleed Image Hero Sections */
-.hero-banner {
+/* Single Scrollable 2-Image Hero Section */
+.hero-slider {
   position: relative;
-  min-height: 82svh;
-  display: flex;
-  align-items: flex-end;
-  padding: 4.5rem 0;
-  background-size: cover;
-  background-position: center;
+  width: 100%;
+  height: 100svh;
+  min-height: 540px;
   overflow: hidden;
 }
 
-.hero-banner-primary {
+.hero-track {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.hero-track::-webkit-scrollbar {
+  display: none;
+}
+
+.hero-slide {
+  position: relative;
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  scroll-snap-align: start;
+  display: flex;
+  align-items: flex-end;
+  padding: 5rem 0;
+  background-size: cover;
+  background-position: center;
+}
+
+.hero-slide-1 {
   background-image: url('https://images.unsplash.com/photo-1522771930-78848d9293e8?auto=format&fit=crop&w=1600&q=80');
 }
 
-.hero-banner-secondary {
+.hero-slide-2 {
   background-image: url('https://images.unsplash.com/photo-1519689680058-324335c77eba?auto=format&fit=crop&w=1600&q=80');
+}
+
+.hero-dots {
+  position: absolute;
+  bottom: 1.75rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  display: flex;
+  gap: 0.6rem;
+}
+
+.hero-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(250, 243, 230, 0.45);
+  border: 1px solid rgba(250, 243, 230, 0.8);
+  transition: all 0.25s ease;
+}
+
+.hero-dot.active {
+  width: 28px;
+  background: var(--bg-cream);
 }
 
 .hero-overlay {

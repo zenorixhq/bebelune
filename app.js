@@ -281,3 +281,34 @@ function showToast(message) {
 // Init
 renderProducts();
 updateCartUI();
+
+// Transparent navbar -> reveal on scroll
+const siteHeader = document.querySelector('.site-header');
+function handleHeaderScroll() {
+  if (!siteHeader) return;
+  siteHeader.classList.toggle('scrolled', window.scrollY > 40);
+}
+window.addEventListener('scroll', handleHeaderScroll, { passive: true });
+handleHeaderScroll();
+
+// Hero 2-image horizontal scroll & dot sync
+const heroTrack = document.getElementById('heroTrack');
+const heroDots = document.querySelectorAll('.hero-dot');
+
+if (heroTrack && heroDots.length) {
+  heroTrack.addEventListener(
+    'scroll',
+    () => {
+      const slideIndex = Math.round(heroTrack.scrollLeft / heroTrack.clientWidth);
+      heroDots.forEach((dot, idx) => dot.classList.toggle('active', idx === slideIndex));
+    },
+    { passive: true }
+  );
+
+  heroDots.forEach((dot) => {
+    dot.addEventListener('click', () => {
+      const idx = Number(dot.dataset.slide);
+      heroTrack.scrollTo({ left: idx * heroTrack.clientWidth, behavior: 'smooth' });
+    });
+  });
+}

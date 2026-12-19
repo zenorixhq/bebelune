@@ -70,33 +70,44 @@
     </div>
   </header>
 
-  <!-- Hero Section 1: Shop Now -->
-  <section class="hero-banner hero-banner-primary">
-    <div class="hero-overlay"></div>
-    <div class="container hero-banner-content">
-      <span class="eyebrow">Autumn / Winter Capsule</span>
-      <h1>Softness woven for their earliest days.</h1>
-      <p>
-        Thoughtfully crafted baby &amp; toddler essentials in breathable organic cotton—made for little moments.
-      </p>
-      <div class="hero-cta">
-        <a href="#collections" class="btn btn-light">Shop Now</a>
+  <!-- Single Scrollable 2-Image Hero Section -->
+  <section class="hero-slider" id="heroSlider" aria-label="Featured collections">
+    <div class="hero-track" id="heroTrack">
+      <!-- Slide 1: Shop Now -->
+      <div class="hero-slide hero-slide-1">
+        <div class="hero-overlay"></div>
+        <div class="container hero-banner-content">
+          <span class="eyebrow">Autumn / Winter Capsule</span>
+          <h1>Softness woven for their earliest days.</h1>
+          <p>
+            Thoughtfully crafted baby &amp; toddler essentials in breathable organic cotton—made for little moments.
+          </p>
+          <div class="hero-cta">
+            <a href="#collections" class="btn btn-light">Shop Now</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 2: Shop by Collection -->
+      <div class="hero-slide hero-slide-2">
+        <div class="hero-overlay"></div>
+        <div class="container hero-banner-content">
+          <span class="eyebrow">Curated Essentials</span>
+          <h2>Heirloom knits &amp; gentle silhouettes.</h2>
+          <p>
+            Explore our small-batch collections in warm cream, caramel, and espresso tones.
+          </p>
+          <div class="hero-cta">
+            <a href="#shop-by-age" class="btn btn-light">Shop by Collection</a>
+          </div>
+        </div>
       </div>
     </div>
-  </section>
 
-  <!-- Hero Section 2: Shop by Collection -->
-  <section class="hero-banner hero-banner-secondary">
-    <div class="hero-overlay"></div>
-    <div class="container hero-banner-content">
-      <span class="eyebrow">Curated Essentials</span>
-      <h2>Heirloom knits &amp; gentle silhouettes.</h2>
-      <p>
-        Explore our small-batch collections in warm cream, caramel, and espresso tones.
-      </p>
-      <div class="hero-cta">
-        <a href="#shop-by-age" class="btn btn-light">Shop by Collection</a>
-      </div>
+    <!-- Scroll / Slide Controls -->
+    <div class="hero-dots" id="heroDots" aria-label="Hero slide navigation">
+      <button class="hero-dot active" data-slide="0" aria-label="Slide 1"></button>
+      <button class="hero-dot" data-slide="1" aria-label="Slide 2"></button>
     </div>
   </section>
 
