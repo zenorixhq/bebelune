@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>bebelune — Made for Little Moments</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Announcement Bar -->
+  <div class="announcement-bar">
+    Complimentary shipping on orders over $75 · Small-batch organic babywear
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <a href="#" class="brand-logo" aria-label="bebelune home">
+        <img src="assets/logo.jpg" alt="bebelune logo" />
+        <span class="brand-wordmark">bebelune</span>
+      </a>
+
+      <nav class="main-nav" id="mainNav">
+        <a href="#collections">New Arrivals</a>
+        <a href="#shop-by-age">Newborn</a>
+        <a href="#shop-by-age">0–2 Years</a>
+        <a href="#shop-by-age">2–5 Years</a>
+        <a href="#collections">Accessories</a>
+        <a href="#our-story">Our Story</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="searchToggleBtn" aria-label="Search">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="M20 20l-3.5-3.5"></path>
+          </svg>
+        </button>
+        <button class="cart-btn" id="openCartBtn" aria-label="Open shopping bag">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M6 7h12l1 13H5L6 7z"></path>
+            <path d="M9 7V6a3 3 0 0 1 6 0v1"></path>
+          </svg>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Search Bar Dropdown -->
+    <div class="search-drawer" id="searchDrawer">
+      <div class="container search-inner">
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Search rompers, knit booties, organic swaddles..."
+          aria-label="Search products"
+        />
+        <button class="close-search" id="closeSearchBtn" aria-label="Close search">&times;</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <span class="eyebrow">Autumn / Winter Capsule</span>
+        <h1>Softness woven for their earliest days.</h1>
+        <p>
+          Thoughtfully crafted baby &amp; toddler essentials in breathable organic cotton,
+          warm caramel knits, and gentle silhouettes—made for little moments.
+        </p>
+        <div class="hero-cta">
+          <a href="#collections" class="btn btn-primary">Shop New Arrivals</a>
+          <a href="#our-story" class="btn btn-outline">Our Craft</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-card">
+          <img
+            src="https://images.unsplash.com/photo-1522771930-78848d9293e8?auto=format&fit=crop&w=1000&q=80"
+            alt="Baby in soft organic knitwear"
+          />
+          <div class="hero-badge">
+            <span>100% Organic Cotton</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Shop by Age -->
+  <section class="section" id="shop-by-age">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Curated by Stage</span>
+        <h2>Shop by Age</h2>
+      </div>
+      <div class="age-grid">
+        <button class="age-card" data-filter="newborn">
+          <div class="age-img">
+            <img
+              src="https://images.unsplash.com/photo-1519689680058-324335c77eba?auto=format&fit=crop&w=700&q=80"
+              alt="Newborn 0 to 3 months"
+            />
+          </div>
+          <div class="age-info">
+            <h3>Newborn</h3>
+            <span>0 – 3 Months</span>
+          </div>
+        </button>
+        <button class="age-card" data-filter="0-2y">
+          <div class="age-img">
+            <img
+              src="https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?auto=format&fit=crop&w=700&q=80"
+              alt="Baby 0 to 2 years"
+            />
+          </div>
+          <div class="age-info">
+            <h3>Baby</h3>
+            <span>0 – 2 Years</span>
+          </div>
+        </button>
+        <button class="age-card" data-filter="2-5y">
+          <div class="age-img">
+            <img
+              src="https://images.unsplash.com/photo-1503919545889-aef636e10ad4?auto=format&fit=crop&w=700&q=80"
+              alt="Toddler 2 to 5 years"
+            />
+          </div>
+          <div class="age-info">
+            <h3>Toddler</h3>
+            <span>2 – 5 Years</span>
+          </div>
+        </button>
+        <button class="age-card" data-filter="accessories">
+          <div class="age-img">
+            <img
+              src="https://images.unsplash.com/photo-1544126592-807ade215a0b?auto=format&fit=crop&w=700&q=80"
+              alt="Footwear and knit accessories"
+            />
+          </div>
+          <div class="age-info">
+            <h3>Footwear &amp; Knits</h3>
+            <span>Booties, Bonnets &amp; Swaddles</span>
+          </div>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Product Catalog -->
+  <section class="section section-tinted" id="collections">
+    <div class="container">
+      <div class="catalog-top">
+        <div>
+          <span class="eyebrow">Small-Batch Essentials</span>
+          <h2>The Collection</h2>
+        </div>
+        <div class="filter-pills" id="filterPills">
+          <button class="pill active" data-filter="all">All</button>
+          <button class="pill" data-filter="newborn">Newborn</button>
+          <button class="pill" data-filter="0-2y">0–2 Years</button>
+          <button class="pill" data-filter="2-5y">2–5 Years</button>
+          <button class="pill" data-filter="accessories">Accessories</button>
+        </div>
+      </div>
+
+      <div class="product-grid" id="productGrid">
+        <!-- Populated by app.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Brand Story -->
+  <section class="section" id="our-story">
+    <div class="container story-grid">
+      <div class="story-media">
+        <div class="story-logo-frame">
+          <img src="assets/logo.jpg" alt="bebelune — Made for little moments" />
+        </div>
+      </div>
+      <div class="story-content">
+        <span class="eyebrow">Our Philosophy</span>
+        <h2>Made for little moments.</h2>
+        <p>
+          At <strong>bebelune</strong>, we believe the earliest years deserve clothing that feels as
+          gentle as a hug. Every romper, knit bonnet, and pre-walker bootie is sewn in small batches
+          from GOTS-certified organic cotton and breathable linen blends.
+        </p>
+        <p>
+          Designed in warm, earth-inspired tones of cream, caramel, and espresso, our pieces mix and
+          match effortlessly—passing down beautifully from one sibling to the next.
+        </p>
+        <div class="story-pillars">
+          <div class="pillar">
+            <strong>Organic &amp; Safe</strong>
+            <span>OEKO-TEX &amp; GOTS certified</span>
+          </div>
+          <div class="pillar">
+            <strong>Small-Batch</strong>
+            <span>Thoughtful, low-waste runs</span>
+          </div>
+          <div class="pillar">
+            <strong>Heirloom Quality</strong>
+            <span>Built to be passed down</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="section newsletter-section">
+    <div class="container newsletter-box">
+      <span class="eyebrow">Join the Circle</span>
+      <h2>10% off your first little moment</h2>
+      <p>Receive early access to seasonal drops, restock alerts, and parenting notes.</p>
+      <form class="newsletter-form" id="newsletterForm">
+        <input type="email" placeholder="Enter your email address" required />
+        <button type="submit" class="btn btn-primary">Subscribe</button>
+      </form>
+      <p class="newsletter-msg" id="newsletterMsg"></p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo-row">
+          <img src="assets/logo.jpg" alt="bebelune" />
+          <span>bebelune</span>
+        </div>
+        <p>Made for little moments. Soft, breathable babywear &amp; accessories crafted with care.</p>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="#collections">New Arrivals</a></li>
+          <li><a href="#shop-by-age">Newborn (0–3M)</a></li>
+          <li><a href="#shop-by-age">Baby (0–2Y)</a></li>
+          <li><a href="#shop-by-age">Toddler (2–5Y)</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Care &amp; Help</h4>
+        <ul>
+          <li><a href="#our-story">Fabric &amp; Wash Care</a></li>
+          <li><a href="#collections">Size Guide</a></li>
+          <li><a href="#collections">Shipping &amp; Returns</a></li>
+          <li><a href="#collections">Contact Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="#collections">Instagram</a></li>
+          <li><a href="#collections">Pinterest</a></li>
+          <li><a href="#our-story">Journal</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>&copy; 2026 bebelune. All rights reserved.</span>
+      <span>Made for little moments</span>
+    </div>
+  </footer>
+
+  <!-- Slide-Over Cart Drawer -->
+  <div class="cart-backdrop" id="cartBackdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping Bag">
+    <div class="cart-header">
+      <h3>Your Bag</h3>
+      <button class="close-cart" id="closeCartBtn" aria-label="Close bag">&times;</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <!-- Populated by app.js -->
+    </div>
+    <div class="cart-footer">
+      <div class="cart-subtotal">
+        <span>Subtotal</span>
+        <strong id="cartSubtotal">$0.00</strong>
+      </div>
+      <p class="cart-note">Shipping &amp; taxes calculated at checkout.</p>
+      <button class="btn btn-primary btn-full" id="checkoutBtn">Proceed to Checkout</button>
+    </div>
+  </aside>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
