@@ -1,84 +1,23 @@
-const products = [
-  {
-    id: 1,
-    name: 'Lune Ribbed Knit Romper',
-    category: 'newborn',
-    ageLabel: 'Newborn · 0–3M',
-    price: 1299,
-    tag: 'Bestseller',
-    image: 'https://images.unsplash.com/photo-1522771930-78848d9293e8?auto=format&fit=crop&w=700&q=80'
-  },
-  {
-    id: 2,
-    name: 'Caramel Waffle Co-ord Set',
-    category: '0-2y',
-    ageLabel: '0–2 Years',
-    price: 1499,
-    tag: 'New',
-    image: 'https://images.unsplash.com/photo-1519689680058-324335c77eba?auto=format&fit=crop&w=700&q=80'
-  },
-  {
-    id: 3,
-    name: 'Oatmeal Linen Smock Dress',
-    category: '2-5y',
-    ageLabel: '2–5 Years',
-    price: 1699,
-    tag: 'Limited',
-    image: 'https://images.unsplash.com/photo-1503919545889-aef636e10ad4?auto=format&fit=crop&w=700&q=80'
-  },
-  {
-    id: 4,
-    name: 'Cloud Soft Knit Booties',
-    category: 'accessories',
-    ageLabel: '0–18 Months',
-    price: 799,
-    tag: 'Organic',
-    image: 'https://images.unsplash.com/photo-1544126592-807ade215a0b?auto=format&fit=crop&w=700&q=80'
-  },
-  {
-    id: 5,
-    name: 'Espresso Pointelle Cardigan',
-    category: '0-2y',
-    ageLabel: '0–2 Years',
-    price: 1399,
-    tag: '',
-    image: 'https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?auto=format&fit=crop&w=700&q=80'
-  },
-  {
-    id: 6,
-    name: 'Heirloom Muslin Swaddle',
-    category: 'newborn',
-    ageLabel: 'Newborn',
-    price: 999,
-    tag: 'Giftable',
-    image: 'https://images.unsplash.com/photo-1555252333-9f8e92e65df9?auto=format&fit=crop&w=700&q=80'
-  },
-  {
-    id: 7,
-    name: 'Suede Pre-Walker Mary Janes',
-    category: 'accessories',
-    ageLabel: '6–24 Months',
-    price: 1199,
-    tag: 'Bestseller',
-    image: 'https://images.unsplash.com/photo-1514989940723-e8e51635b782?auto=format&fit=crop&w=700&q=80'
-  },
-  {
-    id: 8,
-    name: 'Warm Sand Overall Set',
-    category: '2-5y',
-    ageLabel: '2–5 Years',
-    price: 1799,
-    tag: 'New',
-    image: 'https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?auto=format&fit=crop&w=700&q=80'
-  }
-];
+const Store = window.BebeluneStore;
+const products = Store.getProducts();
+const settings = Store.getSettings();
+
+// Apply storefront settings saved from Admin Panel
+const annEl = document.querySelector('.announcement-bar');
+if (annEl && settings.announcementText) annEl.textContent = settings.announcementText;
+const heroH1 = document.querySelector('.hero-slide-1 h1');
+const heroP1 = document.querySelector('.hero-slide-1 p');
+const heroH2 = document.querySelector('.hero-slide-2 h2');
+const heroP2 = document.querySelector('.hero-slide-2 p');
+if (heroH1 && settings.heroTitle1) heroH1.textContent = settings.heroTitle1;
+if (heroP1 && settings.heroSubtitle1) heroP1.textContent = settings.heroSubtitle1;
+if (heroH2 && settings.heroTitle2) heroH2.textContent = settings.heroTitle2;
+if (heroP2 && settings.heroSubtitle2) heroP2.textContent = settings.heroSubtitle2;
 
 let activeFilter = 'all';
 let searchQuery = '';
-let showAll = false;
-let cart = [];
 
-const formatPrice = (amount) => `Rs. ${amount.toLocaleString('en-IN')}`;
+const formatPrice = Store.formatPrice;
 
 const productGrid = document.getElementById('productGrid');
 const filterPills = document.getElementById('filterPills');
@@ -95,7 +34,7 @@ function renderProducts() {
     const matchesCategory = activeFilter === 'all' || p.category === activeFilter;
     const matchesSearch =
       p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      p.ageLabel.toLowerCase().includes(searchQuery.toLowerCase());
+      (p.ageLabel || '').toLowerCase().includes(searchQuery.toLowerCase());
     return matchesCategory && matchesSearch;
   });
 
@@ -105,33 +44,44 @@ function renderProducts() {
     return;
   }
 
-  const catalogActions = document.getElementById('catalogActions');
-  const shouldLimit = !showAll && activeFilter === 'all' && searchQuery.trim() === '';
-  const visibleProducts = shouldLimit ? filtered.slice(0, 6) : filtered;
-
-  if (catalogActions) {
-    catalogActions.style.display = shouldLimit && filtered.length > 6 ? 'block' : 'none';
-  }
+  const visibleProducts = filtered.slice(0, 6);
 
   productGrid.innerHTML = visibleProducts
-    .map(
-      (p) => `
+    .map((p) => {
+      const img = (p.images && p.images[0]) || p.image || '';
+      const isOOS = p.inStock === false || Number(p.stockCount) <= 0;
+      const disc = Store.getDiscountPercent(p.price, p.compareAtPrice);
+      return `
       <article class="product-card">
-        <div class="product-img">
-          <img src="${p.image}" alt="${p.name}" loading="lazy" />
-          ${p.tag ? `<span class="product-tag">${p.tag}</span>` : ''}
-        </div>
+        <a href="product.html?slug=${encodeURIComponent(p.slug)}" style="display:block;">
+          <div class="product-img">
+            <img src="${img}" alt="${p.name}" loading="lazy" />
+            ${
+              isOOS
+                ? '<span class="product-tag" style="background:#6B5E53;color:#FAF3E6;">Out of Stock</span>'
+                : disc > 0
+                ? `<span class="product-tag" style="background:#543D29;color:#FAF3E6;">Save ${disc}%</span>`
+                : p.tag
+                ? `<span class="product-tag">${p.tag}</span>`
+                : ''
+            }
+          </div>
+        </a>
         <div class="product-body">
-          <h3 class="product-title">${p.name}</h3>
+          <a href="product.html?slug=${encodeURIComponent(p.slug)}">
+            <h3 class="product-title">${p.name}</h3>
+          </a>
           <p class="product-meta">${p.ageLabel}</p>
           <div class="product-footer">
             <span class="product-price">${formatPrice(p.price)}</span>
-            <button class="add-btn" onclick="addToCart(${p.id})">Add to Bag</button>
+            <button class="add-btn" onclick="addToCart(${p.id})" ${isOOS ? 'disabled style="opacity:0.5;cursor:not-allowed;"' : ''}>
+              ${isOOS ? 'Sold Out' : 'Add to Bag'}
+            </button>
           </div>
         </div>
       </article>
-    `
-    )
+    `;
+    })
     .join('');
 }
 
@@ -143,50 +93,41 @@ function setFilter(filter) {
   renderProducts();
 }
 
-filterPills.addEventListener('click', (e) => {
-  const btn = e.target.closest('.pill');
-  if (!btn) return;
-  setFilter(btn.dataset.filter);
-});
+if (filterPills) {
+  filterPills.addEventListener('click', (e) => {
+    const btn = e.target.closest('.pill');
+    if (!btn) return;
+    setFilter(btn.dataset.filter);
+  });
+}
 
 ageCards.forEach((card) => {
   card.addEventListener('click', () => {
-    setFilter(card.dataset.filter);
-    document.getElementById('collections').scrollIntoView({ behavior: 'smooth' });
+    window.location.href = `products.html?category=${encodeURIComponent(card.dataset.filter)}`;
   });
 });
 
-// Cart logic
+// Cart logic (shared across all pages via BebeluneStore)
 function addToCart(productId) {
-  const product = products.find((p) => p.id === productId);
+  const product = products.find((p) => Number(p.id) === Number(productId));
   if (!product) return;
-
-  const existing = cart.find((item) => item.id === productId);
-  if (existing) {
-    existing.qty += 1;
-  } else {
-    cart.push({ ...product, qty: 1 });
-  }
+  Store.addToCart(product, 1);
   updateCartUI();
   showToast(`Added "${product.name}" to your bag`);
 }
 
-function updateQty(productId, delta) {
-  const item = cart.find((i) => i.id === productId);
-  if (!item) return;
-  item.qty += delta;
-  if (item.qty <= 0) {
-    cart = cart.filter((i) => i.id !== productId);
-  }
+function updateQty(key, delta) {
+  Store.updateCartQty(key, delta);
   updateCartUI();
 }
 
-function removeFromCart(productId) {
-  cart = cart.filter((i) => i.id !== productId);
+function removeFromCart(key) {
+  Store.removeCartItem(key);
   updateCartUI();
 }
 
 function updateCartUI() {
+  const cart = Store.getCart();
   const totalCount = cart.reduce((sum, item) => sum + item.qty, 0);
   const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
 
@@ -205,14 +146,14 @@ function updateCartUI() {
         <img src="${item.image}" alt="${item.name}" />
         <div class="cart-item-info">
           <h4>${item.name}</h4>
-          <p class="cart-item-meta">${item.ageLabel} · ${formatPrice(item.price)}</p>
+          <p class="cart-item-meta">${item.size ? item.size + ' · ' : ''}${formatPrice(item.price)}</p>
           <div class="cart-item-controls">
             <div class="qty-box">
-              <button onclick="updateQty(${item.id}, -1)" aria-label="Decrease quantity">-</button>
+              <button onclick="updateQty('${item.key}', -1)" aria-label="Decrease quantity">-</button>
               <span>${item.qty}</span>
-              <button onclick="updateQty(${item.id}, 1)" aria-label="Increase quantity">+</button>
+              <button onclick="updateQty('${item.key}', 1)" aria-label="Increase quantity">+</button>
             </div>
-            <button class="remove-item" onclick="removeFromCart(${item.id})">Remove</button>
+            <button class="remove-item" onclick="removeFromCart('${item.key}')">Remove</button>
           </div>
         </div>
       </div>
@@ -236,14 +177,23 @@ document.getElementById('closeCartBtn').addEventListener('click', closeCart);
 cartBackdrop.addEventListener('click', closeCart);
 
 document.getElementById('checkoutBtn').addEventListener('click', () => {
+  const cart = Store.getCart();
   if (cart.length === 0) {
     showToast('Your bag is empty');
     return;
   }
-  showToast('Thank you! Proceeding to checkout...');
-  cart = [];
+  const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+  Store.addOrder({
+    customer: 'Guest Customer',
+    email: 'guest@example.com',
+    phone: '—',
+    items: cart.map((i) => ({ name: i.name, size: i.size, qty: i.qty, price: i.price })),
+    total
+  });
+  Store.clearCart();
   updateCartUI();
   closeCart();
+  showToast('Order placed! View it inside Admin → Orders');
 });
 
 // Search
@@ -287,15 +237,6 @@ function showToast(message) {
   toastEl.classList.add('show');
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2600);
-}
-
-// Shop All button
-const shopAllBtn = document.getElementById('shopAllBtn');
-if (shopAllBtn) {
-  shopAllBtn.addEventListener('click', () => {
-    showAll = true;
-    renderProducts();
-  });
 }
 
 // Init
