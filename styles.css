@@ -1029,7 +1029,11 @@ h2 {
   }
 
   .age-grid,
-  .product-grid,
+  .product-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.9rem;
+  }
+
   .footer-grid,
   .story-pillars {
     grid-template-columns: 1fr;
