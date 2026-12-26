@@ -30,11 +30,13 @@ export function Footer() {
             Shop
           </h4>
           <ul className="space-y-2.5 text-sm text-cream/80">
-            <li><Link href="/products" className="hover:text-caramel">Shop All</Link></li>
+            <li><Link href="/products?category=new-arrivals" className="hover:text-caramel">New Arrivals</Link></li>
             <li><Link href="/products?category=newborn" className="hover:text-caramel">Newborn Essentials</Link></li>
+            <li><Link href="/products?category=baby-girl" className="hover:text-caramel">Baby Girl</Link></li>
+            <li><Link href="/products?category=baby-boy" className="hover:text-caramel">Baby Boy</Link></li>
+            <li><Link href="/products?category=dresses-outfits" className="hover:text-caramel">Dresses &amp; Outfits</Link></li>
             <li><Link href="/products?category=rompers" className="hover:text-caramel">Rompers &amp; Onesies</Link></li>
-            <li><Link href="/products?category=co-ords" className="hover:text-caramel">Co-ord Sets</Link></li>
-            <li><Link href="/products?category=footwear" className="hover:text-caramel">Footwear &amp; Booties</Link></li>
+            <li><Link href="/products?category=accessories" className="hover:text-caramel">Accessories</Link></li>
           </ul>
         </div>
 

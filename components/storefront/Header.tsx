@@ -8,12 +8,13 @@ import { useCartStore } from "@/store/useCartStore";
 import { cn } from "@/lib/utils";
 
 const NAV_LINKS = [
-  { href: "/products", label: "Shop All" },
+  { href: "/products?category=new-arrivals", label: "New Arrivals" },
   { href: "/products?category=newborn", label: "Newborn" },
+  { href: "/products?category=baby-girl", label: "Baby Girl" },
+  { href: "/products?category=baby-boy", label: "Baby Boy" },
+  { href: "/products?category=dresses-outfits", label: "Dresses & Outfits" },
   { href: "/products?category=rompers", label: "Rompers" },
-  { href: "/products?category=co-ords", label: "Co-ords" },
-  { href: "/products?category=dresses", label: "Dresses" },
-  { href: "/products?category=footwear", label: "Footwear" },
+  { href: "/products?category=accessories", label: "Accessories" },
 ];
 
 export function Header() {

@@ -2,6 +2,16 @@ import { Category, Order, Product, Review } from "@/types/store";
 
 export const categories: Category[] = [
   {
+    id: "cat-new-arrivals",
+    slug: "new-arrivals",
+    name: "New Arrivals",
+    subtitle: "Latest Drops",
+    description: "Fresh small-batch organic babywear just added to the collection.",
+    image:
+      "https://images.unsplash.com/photo-1522771930-78848d9293e8?auto=format&fit=crop&w=800&q=80",
+    order: 1,
+  },
+  {
     id: "cat-newborn",
     slug: "newborn",
     name: "Newborn Essentials",
@@ -9,7 +19,37 @@ export const categories: Category[] = [
     description: "Gentle organic cotton pieces tailored for baby's very first weeks.",
     image:
       "https://images.unsplash.com/photo-1519689680058-324335c77eba?auto=format&fit=crop&w=800&q=80",
-    order: 1,
+    order: 2,
+  },
+  {
+    id: "cat-baby-girl",
+    slug: "baby-girl",
+    name: "Baby Girl",
+    subtitle: "0 – 5 Years",
+    description: "Soft ruffles, airy linens, and sweet everyday silhouettes for baby girls.",
+    image:
+      "https://images.unsplash.com/photo-1503919545889-aef636e10ad4?auto=format&fit=crop&w=800&q=80",
+    order: 3,
+  },
+  {
+    id: "cat-baby-boy",
+    slug: "baby-boy",
+    name: "Baby Boy",
+    subtitle: "0 – 5 Years",
+    description: "Earthy waffle sets, overalls, and breathable cotton staples for baby boys.",
+    image:
+      "https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?auto=format&fit=crop&w=800&q=80",
+    order: 4,
+  },
+  {
+    id: "cat-dresses",
+    slug: "dresses-outfits",
+    name: "Dresses & Outfits",
+    subtitle: "0 – 5 Years",
+    description: "Curated two-piece outfits, smock dresses, and occasion-ready looks.",
+    image:
+      "https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?auto=format&fit=crop&w=800&q=80",
+    order: 5,
   },
   {
     id: "cat-rompers",
@@ -18,48 +58,18 @@ export const categories: Category[] = [
     subtitle: "0 – 18 Months",
     description: "Breathable ribbed knits and snap-bottom rompers for easy changes.",
     image:
-      "https://images.unsplash.com/photo-1522771930-78848d9293e8?auto=format&fit=crop&w=800&q=80",
-    order: 2,
-  },
-  {
-    id: "cat-coords",
-    slug: "co-ords",
-    name: "Co-ord Sets",
-    subtitle: "0 – 3 Years",
-    description: "Mix-and-match waffle sets and soft loungewear in warm earth tones.",
-    image:
-      "https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?auto=format&fit=crop&w=800&q=80",
-    order: 3,
-  },
-  {
-    id: "cat-dresses",
-    slug: "dresses",
-    name: "Dresses & Frocks",
-    subtitle: "1 – 5 Years",
-    description: "Airy linen smock dresses and heirloom silhouettes for special days.",
-    image:
-      "https://images.unsplash.com/photo-1503919545889-aef636e10ad4?auto=format&fit=crop&w=800&q=80",
-    order: 4,
-  },
-  {
-    id: "cat-footwear",
-    slug: "footwear",
-    name: "Footwear & Booties",
-    subtitle: "0 – 24 Months",
-    description: "Hand-linked knit booties and flexible soft-sole pre-walkers.",
-    image:
-      "https://images.unsplash.com/photo-1514989940723-e8e51635b782?auto=format&fit=crop&w=800&q=80",
-    order: 5,
-  },
-  {
-    id: "cat-swaddles",
-    slug: "swaddles",
-    name: "Swaddles & Knits",
-    subtitle: "Newborn & Gifting",
-    description: "Double-gauze muslin swaddles, bonnets, and cozy gift bundles.",
-    image:
       "https://images.unsplash.com/photo-1555252333-9f8e92e65df9?auto=format&fit=crop&w=800&q=80",
     order: 6,
+  },
+  {
+    id: "cat-accessories",
+    slug: "accessories",
+    name: "Accessories",
+    subtitle: "Booties, Bonnets & More",
+    description: "Hand-linked knit booties, soft swaddles, bonnets, and gifting essentials.",
+    image:
+      "https://images.unsplash.com/photo-1544126592-807ade215a0b?auto=format&fit=crop&w=800&q=80",
+    order: 7,
   },
 ];
 
@@ -101,7 +111,7 @@ export const products: Product[] = [
       "A cozy two-piece waffle knit set designed for everyday play and naptime comfort. Relaxed drop-shoulder top paired with soft elasticated drawstring bottoms.",
     price: 1799,
     salePrice: 1499,
-    category: "co-ords",
+    category: "baby-boy",
     ageLabel: "0–2 Years",
     tags: ["co-ords", "new", "unisex"],
     images: [
@@ -128,7 +138,7 @@ export const products: Product[] = [
       "An heirloom smocked dress tailored from airy European linen and organic cotton in soft oatmeal. Delicate gathers give plenty of room to twirl, with a soft muslin lining.",
     price: 2099,
     salePrice: 1699,
-    category: "dresses",
+    category: "baby-girl",
     ageLabel: "1–5 Years",
     tags: ["dresses", "linen", "occasion"],
     images: [
@@ -155,7 +165,7 @@ export const products: Product[] = [
       "Tiny hand-linked knit booties designed to keep little toes warm without slipping off. Finished with a soft folded cuff and gentle ankle ties.",
     price: 999,
     salePrice: 799,
-    category: "footwear",
+    category: "accessories",
     ageLabel: "0–18 Months",
     tags: ["footwear", "giftable", "bestseller"],
     images: [
@@ -208,7 +218,7 @@ export const products: Product[] = [
       "Generously sized double-gauze muslin swaddle that grows softer with every wash. Ideal for swaddling, stroller shade, tummy time, or a thoughtful newborn gift.",
     price: 1299,
     salePrice: 999,
-    category: "swaddles",
+    category: "accessories",
     ageLabel: "Newborn & Up",
     tags: ["swaddles", "giftable", "organic"],
     images: [
@@ -235,7 +245,7 @@ export const products: Product[] = [
       "Flexible soft-sole Mary Janes designed to support natural foot development for cruisers and early walkers. Easy hook-and-loop strap keeps them secure.",
     price: 1499,
     salePrice: 1199,
-    category: "footwear",
+    category: "accessories",
     ageLabel: "6–24 Months",
     tags: ["footwear", "bestseller"],
     images: [
@@ -261,7 +271,7 @@ export const products: Product[] = [
     description:
       "Playful adjustable-strap overalls in warm sand twill paired with a cream long-sleeve organic tee. Built with reinforced seams for everyday adventures.",
     price: 1799,
-    category: "co-ords",
+    category: "baby-boy",
     ageLabel: "2–5 Years",
     tags: ["co-ords", "new"],
     images: [
@@ -314,7 +324,7 @@ export const products: Product[] = [
     description:
       "Keep delicate ears shielded from the breeze with our vintage-inspired tie bonnet. Soft ribbed trim frames the face gently with zero itch.",
     price: 649,
-    category: "swaddles",
+    category: "accessories",
     ageLabel: "0–12 Months",
     tags: ["swaddles", "knitwear"],
     images: [

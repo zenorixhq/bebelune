@@ -49,8 +49,8 @@ export default function HomePage() {
               </Link>
             </div>
 
-            <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-5">
-              {categories.slice(0, 6).map((cat, idx) => (
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
+              {categories.map((cat, idx) => (
                 <Link
                   key={cat.id}
                   href={`/products?category=${cat.slug}`}

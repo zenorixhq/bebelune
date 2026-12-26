@@ -48,7 +48,11 @@ function ProductsCatalogContent() {
     stockOnly: boolean
   ) => {
     return products.filter((p) => {
-      if (cat !== "all" && p.category !== cat) return false;
+      if (cat === "new-arrivals") {
+        if (!p.isNewArrival && p.category !== "new-arrivals") return false;
+      } else if (cat !== "all" && p.category !== cat) {
+        return false;
+      }
       if (q.trim()) {
         const lower = q.toLowerCase();
         const match =
