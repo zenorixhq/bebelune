@@ -45,7 +45,7 @@ export function HeroSlider() {
   };
 
   return (
-    <section className="relative w-full h-[94svh] min-h-[540px] overflow-hidden">
+    <section className="relative w-full h-[75svh] min-h-[460px] overflow-hidden">
       <div
         ref={trackRef}
         onScroll={onScroll}
