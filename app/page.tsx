@@ -147,54 +147,76 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 4. Two-Column Promo Spotlights (Chicco-style split feature banners) */}
-      <section className="py-6 sm:py-10 bg-cream">
-        <div className="container grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
-          <Link
-            href="/products?category=newborn"
-            className="group relative aspect-[16/10] rounded-3xl overflow-hidden bg-sand border border-border flex items-end p-6 sm:p-8"
-          >
-            <img
-              src="https://images.unsplash.com/photo-1555252333-9f8e92e65df9?auto=format&fit=crop&w=1000&q=80"
-              alt="Newborn Essentials"
-              className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-espresso-dark/75 via-espresso-dark/25 to-transparent" />
-            <div className="relative z-10 text-cream space-y-1.5">
-              <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-caramel">
-                Gifting &amp; Welcome Bags
-              </span>
-              <h3 className="font-serif text-2xl sm:text-3xl font-medium">
-                Newborn Essentials
-              </h3>
-              <span className="inline-flex items-center gap-1 text-xs font-medium underline underline-offset-4 pt-1">
-                Explore Now <ArrowRight className="w-3.5 h-3.5" />
-              </span>
+      {/* 4. Editorial Brand Split (Lilbucker-style story block) */}
+      <section className="py-12 sm:py-16 bg-sand border-y border-border">
+        <div className="container grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <div className="lg:col-span-6">
+            <div className="aspect-[4/3.6] rounded-3xl overflow-hidden border border-border bg-card">
+              <img
+                src="https://images.unsplash.com/photo-1555252333-9f8e92e65df9?auto=format&fit=crop&w=1000&q=80"
+                alt="bebelune organic babywear"
+                className="w-full h-full object-cover"
+              />
             </div>
-          </Link>
+          </div>
+          <div className="lg:col-span-6 space-y-4">
+            <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-caramel-dark">
+              Made for Little Moments
+            </span>
+            <h2 className="font-serif text-3xl sm:text-5xl font-medium text-espresso leading-tight">
+              Gentle on newborn skin. Built to be passed down.
+            </h2>
+            <p className="text-sm sm:text-base text-taupe leading-relaxed max-w-lg">
+              Every romper, knit bonnet, and pre-walker bootie is sewn in small batches from
+              GOTS-certified organic cotton and breathable linen—designed in warm cream,
+              caramel, and espresso tones.
+            </p>
+            <div className="pt-2">
+              <Link
+                href="/products"
+                className="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-espresso text-cream text-sm font-medium hover:bg-espresso-dark transition-colors"
+              >
+                <span>Explore the Collection</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
 
-          <Link
-            href="/products?category=rompers"
-            className="group relative aspect-[16/10] rounded-3xl overflow-hidden bg-sand border border-border flex items-end p-6 sm:p-8"
-          >
-            <img
-              src="https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?auto=format&fit=crop&w=1000&q=80"
-              alt="Rompers and Onesies"
-              className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-espresso-dark/75 via-espresso-dark/25 to-transparent" />
-            <div className="relative z-10 text-cream space-y-1.5">
-              <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-caramel">
-                Everyday Comfort
+      {/* 5. Community / @bebelune Mosaic (Lilbucker-style 4-tile strip) */}
+      <section className="py-12 sm:py-14 bg-cream">
+        <div className="container">
+          <div className="flex items-end justify-between gap-4 mb-6">
+            <div>
+              <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-caramel-dark">
+                @bebelune
               </span>
-              <h3 className="font-serif text-2xl sm:text-3xl font-medium">
-                Rompers &amp; Onesies
-              </h3>
-              <span className="inline-flex items-center gap-1 text-xs font-medium underline underline-offset-4 pt-1">
-                Shop Collection <ArrowRight className="w-3.5 h-3.5" />
-              </span>
+              <h2 className="font-serif text-3xl sm:text-4xl font-medium text-espresso mt-0.5">
+                Little Moments in the Wild
+              </h2>
             </div>
-          </Link>
+          </div>
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+            {[
+              "https://images.unsplash.com/photo-1522771930-78848d9293e8?auto=format&fit=crop&w=700&q=80",
+              "https://images.unsplash.com/photo-1519689680058-324335c77eba?auto=format&fit=crop&w=700&q=80",
+              "https://images.unsplash.com/photo-1503919545889-aef636e10ad4?auto=format&fit=crop&w=700&q=80",
+              "https://images.unsplash.com/photo-1544126592-807ade215a0b?auto=format&fit=crop&w=700&q=80",
+            ].map((src, i) => (
+              <Link
+                key={i}
+                href="/products"
+                className="group aspect-square rounded-2xl overflow-hidden bg-sand border border-border"
+              >
+                <img
+                  src={src}
+                  alt={`bebelune moment ${i + 1}`}
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 
