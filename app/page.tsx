@@ -57,26 +57,51 @@ export default function HomePage() {
       {/* 1. Full-Width Hero Banner Slider (3/4 viewport) */}
       <HeroSlider />
 
-      {/* 2. Quick Category Strip (Chicco-style horizontal circular category bar) */}
-      <section className="bg-card border-b border-border py-6 sm:py-8">
+      {/* 2. Shop by Category (Lilbucker-style editorial category cards) */}
+      <section className="bg-cream border-b border-border py-10 sm:py-12">
         <div className="container">
-          <div className="flex items-start justify-start lg:justify-center gap-4 sm:gap-7 overflow-x-auto scrollbar-none pb-1">
+          <div className="flex items-end justify-between gap-4 mb-6">
+            <div>
+              <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-caramel-dark">
+                Explore Collections
+              </span>
+              <h2 className="font-serif text-3xl sm:text-4xl font-medium text-espresso mt-0.5">
+                Shop by Category
+              </h2>
+            </div>
+            <Link
+              href="/products"
+              className="text-xs sm:text-sm font-medium text-espresso hover:text-caramel-dark inline-flex items-center gap-1"
+            >
+              <span>View All</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-5">
             {categories.map((cat) => (
               <Link
                 key={cat.id}
                 href={`/products?category=${cat.slug}`}
-                className="flex flex-col items-center shrink-0 w-[84px] sm:w-[100px] gap-2 group text-center"
+                className="group relative aspect-[4/4.6] rounded-2xl overflow-hidden bg-sand border border-border flex items-end p-4 sm:p-5"
               >
-                <div className="w-[72px] h-[72px] sm:w-[86px] sm:h-[86px] rounded-full overflow-hidden border-2 border-border bg-sand p-0.5 transition-all group-hover:border-espresso group-hover:shadow-md">
-                  <img
-                    src={cat.image}
-                    alt={cat.name}
-                    className="w-full h-full object-cover rounded-full transition-transform duration-500 group-hover:scale-105"
-                  />
+                <img
+                  src={cat.image}
+                  alt={cat.name}
+                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-espresso-dark/75 via-espresso-dark/20 to-transparent" />
+                <div className="relative z-10 w-full flex items-end justify-between gap-2 text-cream">
+                  <div>
+                    <h3 className="font-serif text-lg sm:text-xl font-medium leading-tight">
+                      {cat.name}
+                    </h3>
+                    <span className="text-[11px] text-cream/80">{cat.subtitle}</span>
+                  </div>
+                  <span className="w-8 h-8 rounded-full bg-cream/90 text-espresso flex items-center justify-center shrink-0 group-hover:bg-caramel transition-colors">
+                    <ArrowRight className="w-4 h-4" />
+                  </span>
                 </div>
-                <span className="text-[11px] sm:text-xs font-medium text-espresso leading-tight group-hover:text-caramel-dark transition-colors">
-                  {cat.name}
-                </span>
               </Link>
             ))}
           </div>
