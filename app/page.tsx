@@ -2,11 +2,42 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Leaf, ShieldCheck, Truck, Sparkles, Star } from "lucide-react";
+import { ArrowRight, Leaf, ShieldCheck, Truck, RotateCcw, Star } from "lucide-react";
 import { HeroSlider } from "@/components/storefront/HeroSlider";
 import { ProductCard } from "@/components/storefront/ProductCard";
 import { useProductStore } from "@/store/useProductStore";
 import { reviews } from "@/data/mockData";
+
+const AGE_STAGES = [
+  {
+    label: "0 – 3 Months",
+    title: "Newborn",
+    href: "/products?category=newborn",
+    image:
+      "https://images.unsplash.com/photo-1519689680058-324335c77eba?auto=format&fit=crop&w=600&q=80",
+  },
+  {
+    label: "3 – 12 Months",
+    title: "Infant",
+    href: "/products?category=rompers",
+    image:
+      "https://images.unsplash.com/photo-1522771930-78848d9293e8?auto=format&fit=crop&w=600&q=80",
+  },
+  {
+    label: "1 – 2 Years",
+    title: "Baby",
+    href: "/products?category=baby-boy",
+    image:
+      "https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?auto=format&fit=crop&w=600&q=80",
+  },
+  {
+    label: "2 – 5 Years",
+    title: "Toddler",
+    href: "/products?category=dresses-outfits",
+    image:
+      "https://images.unsplash.com/photo-1503919545889-aef636e10ad4?auto=format&fit=crop&w=600&q=80",
+  },
+];
 
 export default function HomePage() {
   const products = useProductStore((s) => s.products);
@@ -19,92 +50,70 @@ export default function HomePage() {
     fetchAll();
   }, [fetchAll]);
 
-  const featuredProducts = products.slice(0, 6);
+  const bestsellers = products.slice(0, 6);
 
   return (
     <div className="bg-cream overflow-x-hidden">
-      {/* 1. Single Scrollable 2-Image Hero */}
+      {/* 1. Full-Width Hero Banner Slider (3/4 viewport) */}
       <HeroSlider />
 
-      {/* 2. Shop by Category (2x2 on mobile, 3x2 on desktop, inspired by alnaya) */}
-      <section id="shop-by-category" className="py-14 sm:py-16 bg-cream border-b border-border/70">
+      {/* 2. Quick Category Strip (Chicco-style horizontal circular category bar) */}
+      <section className="bg-card border-b border-border py-6 sm:py-8">
         <div className="container">
-          <div className="bg-card/90 border border-border rounded-3xl p-4 sm:p-7 shadow-sm">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-border/70 pb-4 mb-5">
-              <div>
-                <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-caramel-dark">
-                  <Sparkles className="w-3.5 h-3.5" />
-                  <span>Curated by Stage</span>
-                </div>
-                <h2 className="font-serif text-3xl sm:text-4xl font-medium text-espresso mt-0.5">
-                  Shop by Category
-                </h2>
-              </div>
+          <div className="flex items-start justify-start lg:justify-center gap-4 sm:gap-7 overflow-x-auto scrollbar-none pb-1">
+            {categories.map((cat) => (
               <Link
-                href="/products"
-                className="text-xs sm:text-sm font-semibold text-espresso hover:text-caramel-dark inline-flex items-center gap-1 group"
+                key={cat.id}
+                href={`/products?category=${cat.slug}`}
+                className="flex flex-col items-center shrink-0 w-[84px] sm:w-[100px] gap-2 group text-center"
               >
-                <span>View All Categories</span>
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                <div className="w-[72px] h-[72px] sm:w-[86px] sm:h-[86px] rounded-full overflow-hidden border-2 border-border bg-sand p-0.5 transition-all group-hover:border-espresso group-hover:shadow-md">
+                  <img
+                    src={cat.image}
+                    alt={cat.name}
+                    className="w-full h-full object-cover rounded-full transition-transform duration-500 group-hover:scale-105"
+                  />
+                </div>
+                <span className="text-[11px] sm:text-xs font-medium text-espresso leading-tight group-hover:text-caramel-dark transition-colors">
+                  {cat.name}
+                </span>
               </Link>
-            </div>
-
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
-              {categories.map((cat, idx) => (
-                <Link
-                  key={cat.id}
-                  href={`/products?category=${cat.slug}`}
-                  className="group bg-cream/60 border border-border rounded-2xl p-2.5 sm:p-3 hover:shadow-md hover:-translate-y-1 transition-all duration-300 flex flex-col"
-                >
-                  <div className="relative aspect-[4/3.6] rounded-t-[1.2rem] rounded-b-lg overflow-hidden bg-sand">
-                    <img
-                      src={cat.image}
-                      alt={cat.name}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
-                    {idx === 0 && (
-                      <span className="absolute top-2 right-2 bg-espresso text-cream text-[9px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full">
-                        New Drop
-                      </span>
-                    )}
-                  </div>
-                  <div className="pt-2.5 pb-0.5 text-center">
-                    <h3 className="font-serif text-base sm:text-lg font-semibold text-espresso group-hover:text-caramel-dark transition-colors">
-                      {cat.name}
-                    </h3>
-                    <p className="text-[10px] sm:text-xs text-taupe mt-0.5">
-                      {cat.subtitle}
-                    </p>
-                  </div>
-                </Link>
-              ))}
-            </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* 3. Featured Collection (2x3 row + Shop All button) */}
-      <section className="py-14 sm:py-16 bg-sand">
+      {/* 3. Bestsellers & New Arrivals Grid (2x3 desktop, 2-col mobile + Shop All) */}
+      <section className="py-12 sm:py-16 bg-cream">
         <div className="container">
-          <div className="text-center max-w-xl mx-auto mb-9">
-            <span className="text-xs font-semibold uppercase tracking-[0.14em] text-caramel-dark">
-              Small-Batch Essentials
-            </span>
-            <h2 className="font-serif text-3xl sm:text-4xl font-medium text-espresso mt-1">
-              The Collection
-            </h2>
+          <div className="flex items-end justify-between gap-4 mb-7">
+            <div>
+              <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-caramel-dark">
+                Loved by Parents
+              </span>
+              <h2 className="font-serif text-3xl sm:text-4xl font-medium text-espresso mt-0.5">
+                Bestsellers &amp; New Drops
+              </h2>
+            </div>
+            <Link
+              href="/products"
+              className="hidden sm:inline-flex items-center gap-1.5 text-sm font-medium text-espresso hover:text-caramel-dark"
+            >
+              <span>View All</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
           </div>
 
           <div className="grid grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-6">
-            {featuredProducts.map((product) => (
+            {bestsellers.map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}
           </div>
 
-          <div className="mt-10 text-center">
+          <div className="mt-9 text-center">
             <Link
               href="/products"
-              className="inline-flex items-center gap-2 px-8 py-3 rounded-full border border-espresso text-espresso text-sm font-medium hover:bg-espresso hover:text-cream transition-colors"
+              className="inline-flex items-center gap-2 px-8 py-3 rounded-full bg-espresso text-cream text-sm font-medium hover:bg-espresso-dark transition-colors"
             >
               <span>Shop All</span>
               <ArrowRight className="w-4 h-4" />
@@ -113,8 +122,97 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 4. Value Badges */}
-      <section className="py-12 bg-cream border-y border-border">
+      {/* 4. Two-Column Promo Spotlights (Chicco-style split feature banners) */}
+      <section className="py-6 sm:py-10 bg-cream">
+        <div className="container grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+          <Link
+            href="/products?category=newborn"
+            className="group relative aspect-[16/10] rounded-3xl overflow-hidden bg-sand border border-border flex items-end p-6 sm:p-8"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1555252333-9f8e92e65df9?auto=format&fit=crop&w=1000&q=80"
+              alt="Newborn Essentials"
+              className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-espresso-dark/75 via-espresso-dark/25 to-transparent" />
+            <div className="relative z-10 text-cream space-y-1.5">
+              <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-caramel">
+                Gifting &amp; Welcome Bags
+              </span>
+              <h3 className="font-serif text-2xl sm:text-3xl font-medium">
+                Newborn Essentials
+              </h3>
+              <span className="inline-flex items-center gap-1 text-xs font-medium underline underline-offset-4 pt-1">
+                Explore Now <ArrowRight className="w-3.5 h-3.5" />
+              </span>
+            </div>
+          </Link>
+
+          <Link
+            href="/products?category=rompers"
+            className="group relative aspect-[16/10] rounded-3xl overflow-hidden bg-sand border border-border flex items-end p-6 sm:p-8"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?auto=format&fit=crop&w=1000&q=80"
+              alt="Rompers and Onesies"
+              className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-espresso-dark/75 via-espresso-dark/25 to-transparent" />
+            <div className="relative z-10 text-cream space-y-1.5">
+              <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-caramel">
+                Everyday Comfort
+              </span>
+              <h3 className="font-serif text-2xl sm:text-3xl font-medium">
+                Rompers &amp; Onesies
+              </h3>
+              <span className="inline-flex items-center gap-1 text-xs font-medium underline underline-offset-4 pt-1">
+                Shop Collection <ArrowRight className="w-3.5 h-3.5" />
+              </span>
+            </div>
+          </Link>
+        </div>
+      </section>
+
+      {/* 5. Shop by Age / Milestone (Chicco-style 4-card growth strip) */}
+      <section className="py-12 sm:py-16 bg-sand border-y border-border">
+        <div className="container">
+          <div className="text-center mb-8">
+            <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-caramel-dark">
+              Growing Together
+            </span>
+            <h2 className="font-serif text-3xl sm:text-4xl font-medium text-espresso mt-0.5">
+              Shop by Age
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5">
+            {AGE_STAGES.map((stage) => (
+              <Link
+                key={stage.title}
+                href={stage.href}
+                className="group bg-card border border-border rounded-2xl overflow-hidden hover:shadow-md hover:-translate-y-1 transition-all duration-300"
+              >
+                <div className="aspect-[4/4.2] overflow-hidden bg-cream">
+                  <img
+                    src={stage.image}
+                    alt={stage.title}
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                </div>
+                <div className="p-3.5 text-center">
+                  <h3 className="font-serif text-lg sm:text-xl font-semibold text-espresso">
+                    {stage.title}
+                  </h3>
+                  <p className="text-xs text-taupe">{stage.label}</p>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 6. Why Parents Trust bebelune */}
+      <section className="py-12 bg-cream border-b border-border">
         <div className="container grid grid-cols-2 lg:grid-cols-4 gap-6 text-center">
           <div className="space-y-1.5">
             <Leaf className="w-6 h-6 mx-auto text-caramel-dark" />
@@ -122,9 +220,9 @@ export default function HomePage() {
             <p className="text-xs text-taupe">GOTS-certified soft cotton</p>
           </div>
           <div className="space-y-1.5">
-            <Sparkles className="w-6 h-6 mx-auto text-caramel-dark" />
-            <h3 className="font-serif text-lg font-semibold">Small-Batch</h3>
-            <p className="text-xs text-taupe">Thoughtfully sewn in India</p>
+            <ShieldCheck className="w-6 h-6 mx-auto text-caramel-dark" />
+            <h3 className="font-serif text-lg font-semibold">Skin Safe</h3>
+            <p className="text-xs text-taupe">AZO-free &amp; gentle dyes</p>
           </div>
           <div className="space-y-1.5">
             <Truck className="w-6 h-6 mx-auto text-caramel-dark" />
@@ -132,55 +230,22 @@ export default function HomePage() {
             <p className="text-xs text-taupe">On orders above Rs. 1,999</p>
           </div>
           <div className="space-y-1.5">
-            <ShieldCheck className="w-6 h-6 mx-auto text-caramel-dark" />
-            <h3 className="font-serif text-lg font-semibold">Skin Safe</h3>
-            <p className="text-xs text-taupe">AZO-free &amp; gentle dyes</p>
+            <RotateCcw className="w-6 h-6 mx-auto text-caramel-dark" />
+            <h3 className="font-serif text-lg font-semibold">Easy Exchanges</h3>
+            <p className="text-xs text-taupe">7-day hassle-free returns</p>
           </div>
         </div>
       </section>
 
-      {/* 5. Our Story */}
-      <section id="our-story" className="py-16 bg-cream">
-        <div className="container grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-          <div className="lg:col-span-5">
-            <div className="bg-card border border-border rounded-3xl p-6 shadow-sm">
-              <img
-                src="/logo.jpg"
-                alt="bebelune — Made for little moments"
-                className="w-full rounded-2xl"
-              />
-            </div>
-          </div>
-          <div className="lg:col-span-7 space-y-4">
-            <span className="text-xs font-semibold uppercase tracking-[0.14em] text-caramel-dark">
-              Our Philosophy
-            </span>
-            <h2 className="font-serif text-3xl sm:text-5xl font-medium text-espresso">
-              Made for little moments.
-            </h2>
-            <p className="text-taupe leading-relaxed">
-              At <strong className="text-espresso">bebelune</strong>, we believe the earliest years
-              deserve clothing that feels as gentle as a hug. Every romper, knit bonnet, and
-              pre-walker bootie is sewn in small batches from breathable organic cotton and linen
-              blends.
-            </p>
-            <p className="text-taupe leading-relaxed">
-              Designed in warm, earth-inspired tones of cream, caramel, and espresso, our pieces
-              mix and match effortlessly—passing down beautifully from one sibling to the next.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* 6. Parent Reviews */}
-      <section className="py-14 bg-sand border-t border-border">
+      {/* 7. Parent Reviews */}
+      <section className="py-14 bg-sand">
         <div className="container">
-          <div className="text-center mb-10">
-            <span className="text-xs font-semibold uppercase tracking-[0.14em] text-caramel-dark">
-              In Their Words
+          <div className="text-center mb-9">
+            <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-caramel-dark">
+              Happy Families
             </span>
-            <h2 className="font-serif text-3xl sm:text-4xl font-medium text-espresso mt-1">
-              Loved by Parents
+            <h2 className="font-serif text-3xl sm:text-4xl font-medium text-espresso mt-0.5">
+              Trusted by Parents
             </h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
@@ -208,17 +273,17 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 7. Newsletter */}
+      {/* 8. Newsletter */}
       <section className="py-16 bg-cream">
         <div className="container max-w-xl text-center">
-          <span className="text-xs font-semibold uppercase tracking-[0.14em] text-caramel-dark">
+          <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-caramel-dark">
             Join the Circle
           </span>
           <h2 className="font-serif text-3xl sm:text-4xl font-medium text-espresso mt-1 mb-2">
             5% off your first little moment
           </h2>
           <p className="text-sm text-taupe mb-6">
-            Receive early access to seasonal drops, restock alerts, and gentle parenting notes.
+            Early access to seasonal drops, restock alerts, and gentle parenting notes.
           </p>
           <form
             onSubmit={(e) => {
